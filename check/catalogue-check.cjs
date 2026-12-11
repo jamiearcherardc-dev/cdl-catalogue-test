@@ -3993,10 +3993,10 @@ var require_resolve_block_map = __commonJS({
       let offset = bm.offset;
       let commentEnd = null;
       for (const collItem of bm.items) {
-        const { start, key, sep: sep3, value } = collItem;
+        const { start, key, sep: sep4, value } = collItem;
         const keyProps = resolveProps.resolveProps(start, {
           indicator: "explicit-key-ind",
-          next: key ?? sep3?.[0],
+          next: key ?? sep4?.[0],
           offset,
           onError,
           parentIndent: bm.indent,
@@ -4010,7 +4010,7 @@ var require_resolve_block_map = __commonJS({
             else if ("indent" in key && key.indent !== bm.indent)
               onError(offset, "BAD_INDENT", startColMsg);
           }
-          if (!keyProps.anchor && !keyProps.tag && !sep3) {
+          if (!keyProps.anchor && !keyProps.tag && !sep4) {
             commentEnd = keyProps.end;
             if (keyProps.comment) {
               if (map.comment)
@@ -4034,7 +4034,7 @@ var require_resolve_block_map = __commonJS({
         ctx.atKey = false;
         if (utilMapIncludes.mapIncludes(ctx, map.items, keyNode))
           onError(keyStart, "DUPLICATE_KEY", "Map keys must be unique");
-        const valueProps = resolveProps.resolveProps(sep3 ?? [], {
+        const valueProps = resolveProps.resolveProps(sep4 ?? [], {
           indicator: "map-value-ind",
           next: value,
           offset: keyNode.range[2],
@@ -4050,7 +4050,7 @@ var require_resolve_block_map = __commonJS({
             if (ctx.options.strict && keyProps.start < valueProps.found.offset - 1024)
               onError(keyNode.range, "KEY_OVER_1024_CHARS", "The : indicator must be at most 1024 chars after the start of an implicit block mapping key");
           }
-          const valueNode = value ? composeNode(ctx, value, valueProps, onError) : composeEmptyNode(ctx, offset, sep3, null, valueProps, onError);
+          const valueNode = value ? composeNode(ctx, value, valueProps, onError) : composeEmptyNode(ctx, offset, sep4, null, valueProps, onError);
           if (ctx.schema.compat)
             utilFlowIndentCheck.flowIndentCheck(bm.indent, value, onError);
           offset = valueNode.range[2];
@@ -4141,7 +4141,7 @@ var require_resolve_end = __commonJS({
       let comment = "";
       if (end) {
         let hasSpace = false;
-        let sep3 = "";
+        let sep4 = "";
         for (const token of end) {
           const { source, type } = token;
           switch (type) {
@@ -4155,13 +4155,13 @@ var require_resolve_end = __commonJS({
               if (!comment)
                 comment = cb;
               else
-                comment += sep3 + cb;
-              sep3 = "";
+                comment += sep4 + cb;
+              sep4 = "";
               break;
             }
             case "newline":
               if (comment)
-                sep3 += source;
+                sep4 += source;
               hasSpace = true;
               break;
             default:
@@ -4204,18 +4204,18 @@ var require_resolve_flow_collection = __commonJS({
       let offset = fc.offset + fc.start.source.length;
       for (let i = 0; i < fc.items.length; ++i) {
         const collItem = fc.items[i];
-        const { start, key, sep: sep3, value } = collItem;
+        const { start, key, sep: sep4, value } = collItem;
         const props = resolveProps.resolveProps(start, {
           flow: fcName,
           indicator: "explicit-key-ind",
-          next: key ?? sep3?.[0],
+          next: key ?? sep4?.[0],
           offset,
           onError,
           parentIndent: fc.indent,
           startOnNewline: false
         });
         if (!props.found) {
-          if (!props.anchor && !props.tag && !sep3 && !value) {
+          if (!props.anchor && !props.tag && !sep4 && !value) {
             if (i === 0 && props.comma)
               onError(props.comma, "UNEXPECTED_TOKEN", `Unexpected , in ${fcName}`);
             else if (i < fc.items.length - 1)
@@ -4269,8 +4269,8 @@ var require_resolve_flow_collection = __commonJS({
             }
           }
         }
-        if (!isMap2 && !sep3 && !props.found) {
-          const valueNode = value ? composeNode(ctx, value, props, onError) : composeEmptyNode(ctx, props.end, sep3, null, props, onError);
+        if (!isMap2 && !sep4 && !props.found) {
+          const valueNode = value ? composeNode(ctx, value, props, onError) : composeEmptyNode(ctx, props.end, sep4, null, props, onError);
           coll.items.push(valueNode);
           offset = valueNode.range[2];
           if (isBlock(value))
@@ -4282,7 +4282,7 @@ var require_resolve_flow_collection = __commonJS({
           if (isBlock(key))
             onError(keyNode.range, "BLOCK_IN_FLOW", blockMsg);
           ctx.atKey = false;
-          const valueProps = resolveProps.resolveProps(sep3 ?? [], {
+          const valueProps = resolveProps.resolveProps(sep4 ?? [], {
             flow: fcName,
             indicator: "map-value-ind",
             next: value,
@@ -4293,8 +4293,8 @@ var require_resolve_flow_collection = __commonJS({
           });
           if (valueProps.found) {
             if (!isMap2 && !props.found && ctx.options.strict) {
-              if (sep3)
-                for (const st of sep3) {
+              if (sep4)
+                for (const st of sep4) {
                   if (st === valueProps.found)
                     break;
                   if (st.type === "newline") {
@@ -4311,7 +4311,7 @@ var require_resolve_flow_collection = __commonJS({
             else
               onError(valueProps.start, "MISSING_CHAR", `Missing , or : between ${fcName} items`);
           }
-          const valueNode = value ? composeNode(ctx, value, valueProps, onError) : valueProps.found ? composeEmptyNode(ctx, valueProps.end, sep3, null, valueProps, onError) : null;
+          const valueNode = value ? composeNode(ctx, value, valueProps, onError) : valueProps.found ? composeEmptyNode(ctx, valueProps.end, sep4, null, valueProps, onError) : null;
           if (valueNode) {
             if (isBlock(value))
               onError(valueNode.range, "BLOCK_IN_FLOW", blockMsg);
@@ -4491,7 +4491,7 @@ var require_resolve_block_scalar = __commonJS({
           chompStart = i + 1;
       }
       let value = "";
-      let sep3 = "";
+      let sep4 = "";
       let prevMoreIndented = false;
       for (let i = 0; i < contentStart; ++i)
         value += lines[i][0].slice(trimIndent) + "\n";
@@ -4508,24 +4508,24 @@ var require_resolve_block_scalar = __commonJS({
           indent = "";
         }
         if (type === Scalar.Scalar.BLOCK_LITERAL) {
-          value += sep3 + indent.slice(trimIndent) + content;
-          sep3 = "\n";
+          value += sep4 + indent.slice(trimIndent) + content;
+          sep4 = "\n";
         } else if (indent.length > trimIndent || content[0] === "	") {
-          if (sep3 === " ")
-            sep3 = "\n";
-          else if (!prevMoreIndented && sep3 === "\n")
-            sep3 = "\n\n";
-          value += sep3 + indent.slice(trimIndent) + content;
-          sep3 = "\n";
+          if (sep4 === " ")
+            sep4 = "\n";
+          else if (!prevMoreIndented && sep4 === "\n")
+            sep4 = "\n\n";
+          value += sep4 + indent.slice(trimIndent) + content;
+          sep4 = "\n";
           prevMoreIndented = true;
         } else if (content === "") {
-          if (sep3 === "\n")
+          if (sep4 === "\n")
             value += "\n";
           else
-            sep3 = "\n";
+            sep4 = "\n";
         } else {
-          value += sep3 + content;
-          sep3 = " ";
+          value += sep4 + content;
+          sep4 = " ";
           prevMoreIndented = false;
         }
       }
@@ -4708,25 +4708,25 @@ var require_resolve_flow_scalar = __commonJS({
         trimBoth = /^[ \t]+|[ \t]+$/g;
       }
       let res = match[1].replace(trimEnd, "");
-      let sep3 = " ";
+      let sep4 = " ";
       let pos = line.lastIndex;
       while (match = line.exec(source)) {
         const lm = match[1].replace(trimBoth, "");
         if (lm === "") {
-          if (sep3 === "\n")
-            res += sep3;
+          if (sep4 === "\n")
+            res += sep4;
           else
-            sep3 = "\n";
+            sep4 = "\n";
         } else {
-          res += sep3 + lm;
-          sep3 = " ";
+          res += sep4 + lm;
+          sep4 = " ";
         }
         pos = line.lastIndex;
       }
       const last = /[ \t]*(.*)/sy;
       last.lastIndex = pos;
       match = last.exec(source);
-      return res + sep3 + (match?.[1] ?? "");
+      return res + sep4 + (match?.[1] ?? "");
     }
     function doubleQuotedValue(source, onError) {
       let res = "";
@@ -5536,14 +5536,14 @@ var require_cst_stringify = __commonJS({
         }
       }
     }
-    function stringifyItem({ start, key, sep: sep3, value }) {
+    function stringifyItem({ start, key, sep: sep4, value }) {
       let res = "";
       for (const st of start)
         res += st.source;
       if (key)
         res += stringifyToken(key);
-      if (sep3)
-        for (const st of sep3)
+      if (sep4)
+        for (const st of sep4)
           res += st.source;
       if (value)
         res += stringifyToken(value);
@@ -6710,18 +6710,18 @@ var require_parser = __commonJS({
         if (this.type === "map-value-ind") {
           const prev = getPrevProps(this.peek(2));
           const start = getFirstKeyStartProps(prev);
-          let sep3;
+          let sep4;
           if (scalar.end) {
-            sep3 = scalar.end;
-            sep3.push(this.sourceToken);
+            sep4 = scalar.end;
+            sep4.push(this.sourceToken);
             delete scalar.end;
           } else
-            sep3 = [this.sourceToken];
+            sep4 = [this.sourceToken];
           const map = {
             type: "block-map",
             offset: scalar.offset,
             indent: scalar.indent,
-            items: [{ start, key: scalar, sep: sep3 }]
+            items: [{ start, key: scalar, sep: sep4 }]
           };
           this.onKeyLine = true;
           this.stack[this.stack.length - 1] = map;
@@ -6874,15 +6874,15 @@ var require_parser = __commonJS({
                 } else if (isFlowToken(it.key) && !includesToken(it.sep, "newline")) {
                   const start2 = getFirstKeyStartProps(it.start);
                   const key = it.key;
-                  const sep3 = it.sep;
-                  sep3.push(this.sourceToken);
+                  const sep4 = it.sep;
+                  sep4.push(this.sourceToken);
                   delete it.key;
                   delete it.sep;
                   this.stack.push({
                     type: "block-map",
                     offset: this.offset,
                     indent: this.indent,
-                    items: [{ start: start2, key, sep: sep3 }]
+                    items: [{ start: start2, key, sep: sep4 }]
                   });
                 } else if (start.length > 0) {
                   it.sep = it.sep.concat(start, this.sourceToken);
@@ -7076,13 +7076,13 @@ var require_parser = __commonJS({
             const prev = getPrevProps(parent);
             const start = getFirstKeyStartProps(prev);
             fixFlowSeqItems(fc);
-            const sep3 = fc.end.splice(1, fc.end.length);
-            sep3.push(this.sourceToken);
+            const sep4 = fc.end.splice(1, fc.end.length);
+            sep4.push(this.sourceToken);
             const map = {
               type: "block-map",
               offset: fc.offset,
               indent: fc.indent,
-              items: [{ start, key: fc, sep: sep3 }]
+              items: [{ start, key: fc, sep: sep4 }]
             };
             this.onKeyLine = true;
             this.stack[this.stack.length - 1] = map;
@@ -7241,7 +7241,7 @@ var require_public_api = __commonJS({
         return docs;
       return Object.assign([], { empty: true }, composer$1.streamInfo());
     }
-    function parseDocument2(source, options = {}) {
+    function parseDocument3(source, options = {}) {
       const { lineCounter: lineCounter2, prettyErrors } = parseOptions(options);
       const parser$1 = new parser.Parser(lineCounter2?.addNewLine);
       const composer$1 = new composer.Composer(options);
@@ -7267,7 +7267,7 @@ var require_public_api = __commonJS({
       } else if (options === void 0 && reviver && typeof reviver === "object") {
         options = reviver;
       }
-      const doc = parseDocument2(src, options);
+      const doc = parseDocument3(src, options);
       if (!doc)
         return null;
       doc.warnings.forEach((warning) => log.warn(doc.options.logLevel, warning));
@@ -7303,7 +7303,7 @@ var require_public_api = __commonJS({
     }
     exports2.parse = parse2;
     exports2.parseAllDocuments = parseAllDocuments;
-    exports2.parseDocument = parseDocument2;
+    exports2.parseDocument = parseDocument3;
     exports2.stringify = stringify;
   }
 });
@@ -7361,11 +7361,12 @@ var require_dist = __commonJS({
 });
 
 // scripts/check-catalogue.ts
-var import_node_fs2 = require("node:fs");
-var import_node_path2 = require("node:path");
+var import_node_fs3 = require("node:fs");
+var import_node_path3 = require("node:path");
 
 // config.ts
 var databaseUrl = process.env.DATABASE_URL ?? "postgres://cdl@localhost:5432/cdl";
+var testDatabaseUrl = process.env.TEST_DATABASE_URL ?? "postgres://cdl@localhost:5432/cdl_test";
 var catalogueFolder = process.env.CATALOGUE_FOLDER ?? "specs/fixtures/sample-catalogue";
 var reservedAddressWords = ["new", "admin"];
 
@@ -7401,8 +7402,8 @@ function yamlFilesIn(folder2) {
   return (0, import_node_fs.readdirSync)(folder2, { recursive: true, encoding: "utf8" }).filter((path) => path.endsWith(".yml")).map((path) => path.split(import_node_path.sep).join("/")).sort();
 }
 function checkCatalogue(folder2) {
-  const problems2 = [];
-  const problem = (file, reason) => problems2.push({ file, reason });
+  const problems = [];
+  const problem = (file, reason) => problems.push({ file, reason });
   const read = (file) => {
     const document = (0, import_yaml2.parseDocument)((0, import_node_fs.readFileSync)((0, import_node_path.join)(folder2, file), "utf8"));
     const [error] = document.errors;
@@ -7544,31 +7545,99 @@ function checkCatalogue(folder2) {
       }
     }
   }
-  return problems2;
+  return problems;
+}
+
+// catalogue/check-github.ts
+var import_node_fs2 = require("node:fs");
+var import_node_path2 = require("node:path");
+var import_yaml3 = __toESM(require_dist());
+var batchSize = 10;
+function repositoriesIn(folder2) {
+  const found = /* @__PURE__ */ new Map();
+  const note = (file, repository) => {
+    if (typeof repository?.id !== "number") return;
+    const entry = found.get(repository.id) ?? { label: `${repository.owner}/${repository.name}`, files: /* @__PURE__ */ new Set() };
+    entry.files.add(file);
+    found.set(repository.id, entry);
+  };
+  const tools = (0, import_node_path2.join)(folder2, toolsFolder);
+  const names = (0, import_node_fs2.existsSync)(tools) ? (0, import_node_fs2.readdirSync)(tools, { recursive: true, encoding: "utf8" }) : [];
+  for (const name of names.filter((path) => path.endsWith(".yml"))) {
+    const file = `${toolsFolder}/${name.split(import_node_path2.sep).join("/")}`;
+    const document = (0, import_yaml3.parseDocument)((0, import_node_fs2.readFileSync)((0, import_node_path2.join)(folder2, file), "utf8"));
+    if (document.errors.length > 0) continue;
+    const tool = document.toJS();
+    note(file, tool?.main_location?.repository);
+    note(file, tool?.launch?.repository);
+    for (const repository of tool?.supporting_repositories ?? []) note(file, repository);
+  }
+  return found;
+}
+async function checkRepositoriesOnGitHub(folder2, token) {
+  const problems = [];
+  const repositories = [...repositoriesIn(folder2)];
+  for (let start = 0; start < repositories.length; start += batchSize) {
+    await Promise.all(
+      repositories.slice(start, start + batchSize).map(async ([id, { label, files }]) => {
+        const response = await fetch(`https://api.github.com/repositories/${id}`, {
+          method: "HEAD",
+          headers: {
+            Accept: "application/vnd.github+json",
+            "User-Agent": "cdl-catalogue-check",
+            "X-GitHub-Api-Version": "2022-11-28",
+            ...token ? { Authorization: `Bearer ${token}` } : {}
+          }
+        });
+        if (response.status === 404) {
+          for (const file of files) {
+            problems.push({
+              file,
+              reason: `GitHub has no repository with the ID ${id} (written here as ${label}). It may be mistyped, or the repository may have been deleted or made private. Copy the ID from GitHub, or remove the repository.`
+            });
+          }
+        } else if (!response.ok) {
+          throw new Error(
+            `Could not ask GitHub about repository ${id}: GitHub said ${response.status} ${response.statusText}. Run the check again later.`
+          );
+        }
+      })
+    );
+  }
+  return problems.sort((a, b) => a.file.localeCompare(b.file));
 }
 
 // scripts/check-catalogue.ts
-var folder = process.argv[2] ?? catalogueFolder;
-var problems = checkCatalogue(folder);
-if (problems.length === 0) {
-  console.log(`The catalogue in ${folder} passes the check.`);
-} else {
-  console.error(`The catalogue in ${folder} has ${problems.length} problem${problems.length === 1 ? "" : "s"}:`);
-  for (const { file, reason } of problems) console.error(`- ${file}: ${reason}`);
+var askGitHub = process.argv.includes("--github");
+var folder = process.argv.slice(2).find((argument) => !argument.startsWith("--")) ?? catalogueFolder;
+async function main() {
+  const problems = checkCatalogue(folder);
+  if (askGitHub) problems.push(...await checkRepositoriesOnGitHub(folder, process.env.GITHUB_TOKEN));
+  if (problems.length === 0) {
+    console.log(`The catalogue in ${folder} passes the check.`);
+  } else {
+    console.error(`The catalogue in ${folder} has ${problems.length} problem${problems.length === 1 ? "" : "s"}:`);
+    for (const { file, reason } of problems) console.error(`- ${file}: ${reason}`);
+  }
+  if (process.env.GITHUB_ACTIONS === "true") reportToGitHub(problems);
+  if (problems.length > 0) process.exit(1);
 }
-if (process.env.GITHUB_ACTIONS === "true") reportToGitHub(problems);
-if (problems.length > 0) process.exit(1);
+main().catch((error) => {
+  console.error(error.message);
+  if (process.env.GITHUB_ACTIONS === "true") console.log(`::error title=Catalogue check::${error.message}`);
+  process.exit(1);
+});
 function reportToGitHub(found) {
   const escape = (text) => text.replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
   const escapeProperty = (text) => escape(text).replaceAll(":", "%3A").replaceAll(",", "%2C");
-  const fromRepository = (file) => (0, import_node_path2.relative)(process.cwd(), (0, import_node_path2.join)(folder, file)).split(import_node_path2.sep).join("/");
+  const fromRepository = (file) => (0, import_node_path3.relative)(process.cwd(), (0, import_node_path3.join)(folder, file)).split(import_node_path3.sep).join("/");
   for (const { file, reason } of found) {
     console.log(`::error file=${escapeProperty(fromRepository(file))},title=Catalogue check::${escape(reason)}`);
   }
   const summaryFile = process.env.GITHUB_STEP_SUMMARY;
   if (!summaryFile) return;
   const cell = (text) => text.replaceAll("|", "\\|");
-  (0, import_node_fs2.appendFileSync)(
+  (0, import_node_fs3.appendFileSync)(
     summaryFile,
     found.length === 0 ? "## Catalogue check passed\n\nEvery catalogue file passes the check.\n" : `## Catalogue check found ${found.length} problem${found.length === 1 ? "" : "s"}
 
