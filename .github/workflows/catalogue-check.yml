@@ -26,4 +26,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: node check/catalogue-check.cjs .
+      # --github also asks GitHub whether every repository ID leads to a repository, with this run's own key.
+      - run: node check/catalogue-check.cjs . --github
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
