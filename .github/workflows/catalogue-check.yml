@@ -1,0 +1,29 @@
+# The catalogue check (ADR 0017), for the catalogue repositories: cdl-catalogue and cdl-catalogue-test.
+# It runs on every pull request, and on main, and fails with each problem marked on its file.
+#
+# This is the master copy, kept in cdl-prototype at catalogue/catalogue-check-workflow.yml. In each catalogue
+# repository it lives at .github/workflows/catalogue-check.yml, added by hand, because the cdl-catalogue-writer
+# App cannot change workflow files. Copy any change here to both by hand (docs/catalogue-repository.md).
+#
+# The check itself, check/catalogue-check.cjs, is saved in cdl-catalogue by the sync-catalogue-check workflow in
+# cdl-prototype whenever the check changes, and in cdl-catalogue-test by the full-tier tests.
+name: Catalogue check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Catalogue check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node check/catalogue-check.cjs .
