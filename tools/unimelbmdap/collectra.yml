@@ -1,0 +1,52 @@
+# Who this tool is (ADR 0004). The file name only helps people find it.
+main_location:
+  repository:
+    id: 1003330538
+    owner: unimelbmdap
+    owner_display_name: Melbourne Data Analytics Platform (MDAP)
+    name: collectra
+    main_branch: main
+  kind: repository
+  path: .
+# Its state, and its Tool page address, which staff set on approval and which never changes (ADR 0004).
+state: Published
+address: collectra
+# Staff decisions, oldest first: what, who and when (ADR 0017).
+decisions:
+  - action: approved
+    reviewer: sample-reviewer
+    date: 2026-12-07
+# What the Tool page shows.
+name: Installation
+description: Builds pipelines to extract data from collection images.
+authors: null
+licence: Apache License 2.0
+version: null
+release_date: null
+last_commit_at: 2026-12-06T23:48:46Z
+doi: null
+doi_is_repositorys: false
+archived: false
+labels: []
+# How the tool launches in ARDC BinderHub (ADR 0008).
+launch:
+  kind: own repository
+  repository: null
+  open: null
+  can_launch: true
+# Other repositories the tool uses (ADR 0008).
+supporting_repositories: []
+# User guides, by their file name in guides/, in the order the Tool page shows them (ADR 0016).
+user_guides: []
+# Where each value came from (ADR 0008). No page shows this.
+sources:
+  path: cdl.yml
+  name: README heading
+  description: GitHub About
+  licence: GitHub settings
+  last_commit_at: GitHub settings
+  archived: GitHub settings
+# Values staff rejected. They are never sent for review again (ADR 0005).
+rejected_values: []
+# Nights in a row something was not found (ADR 0006).
+missing_nights: {}

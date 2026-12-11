@@ -1,0 +1,65 @@
+# Who this tool is (ADR 0004). The file name only helps people find it.
+main_location:
+  repository:
+    id: 1108041938
+    owner: Sydney-Informatics-Hub
+    owner_display_name: Sydney Informatics Hub
+    name: ngc-omeka
+    main_branch: main
+  kind: repository
+  path: .
+# Its state, and its Tool page address, which staff set on approval and which never changes (ADR 0004).
+state: Published
+address: curated-collections
+# Staff decisions, oldest first: what, who and when (ADR 0017).
+decisions:
+  - action: approved
+    reviewer: sample-reviewer
+    date: 2026-12-07
+# What the Tool page shows.
+name: Curated Collections
+description: An enduring web publishing platform solution for Humanities, Arts and Social Sciences (HASS) and Indigenous research data collections.
+authors: null
+licence: null
+version: null
+release_date: null
+last_commit_at: 2026-09-28T04:40:29Z
+doi: null
+doi_is_repositorys: false
+archived: false
+labels:
+  - no licence
+# How the tool launches in ARDC BinderHub (ADR 0008).
+launch:
+  kind: own repository
+  repository: null
+  open: null
+  can_launch: false
+# Other repositories the tool uses (ADR 0008).
+supporting_repositories:
+  - id: 1285711761
+    owner: Sydney-Informatics-Hub
+    owner_display_name: Sydney Informatics Hub
+    name: curated-collections-terraform
+    main_branch: main
+  - id: 1104935000
+    owner: Sydney-Informatics-Hub
+    owner_display_name: Sydney Informatics Hub
+    name: omeka-s-docker
+    main_branch: main
+# User guides, by their file name in guides/, in the order the Tool page shows them (ADR 0016).
+user_guides:
+  - guide: curated-collections-omeka-documentation
+    source: draft cdl.yml, not yet on GitHub
+# Where each value came from (ADR 0008). No page shows this.
+sources:
+  path: draft cdl.yml, not yet on GitHub
+  name: README heading
+  description: GitHub About
+  last_commit_at: GitHub settings
+  archived: GitHub settings
+  supporting_repositories: draft cdl.yml, not yet on GitHub
+# Values staff rejected. They are never sent for review again (ADR 0005).
+rejected_values: []
+# Nights in a row something was not found (ADR 0006).
+missing_nights: {}

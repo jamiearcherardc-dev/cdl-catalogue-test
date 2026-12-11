@@ -1,0 +1,71 @@
+# Who this tool is (ADR 0004). The file name only helps people find it.
+main_location:
+  repository:
+    id: 1035711607
+    owner: Australian-Text-Analytics-Platform
+    owner_display_name: null
+    name: ldaca-wordflow
+    main_branch: main
+  kind: repository
+  path: .
+# Its state, and its Tool page address, which staff set on approval and which never changes (ADR 0004).
+state: Published
+address: wordflow
+# Staff decisions, oldest first: what, who and when (ADR 0017).
+decisions:
+  - action: approved
+    reviewer: sample-reviewer
+    date: 2026-12-07
+# What the Tool page shows.
+name: Wordflow
+description: Wordflow (by LDaCA) is open-source, point-and-click text analytics from the Language Data Commons of Australia. Load your text, then explore it with Frequency, Concordance, Trends, Topics, Quotation and Annotation. Each result becomes a Data Block in the Project Graph, so the steps of an analysis stay visible.
+authors:
+  - Senhui Guo
+  - Chao Sun
+licence: null
+version: v0.7.22
+release_date: 2026-11-20
+last_commit_at: 2026-11-19T21:29:29Z
+doi: 10.5281/zenodo.20408328
+doi_is_repositorys: false
+archived: false
+labels:
+  - no licence
+# How the tool launches in ARDC BinderHub (ADR 0008).
+launch:
+  kind: launch_from
+  repository:
+    id: 1035711843
+    owner: Australian-Text-Analytics-Platform
+    owner_display_name: null
+    name: LDaCa_Text_Analytics_Tools
+    main_branch: main
+  open: index.ipynb
+  can_launch: false
+# Other repositories the tool uses (ADR 0008).
+supporting_repositories:
+  - id: 1035711843
+    owner: Australian-Text-Analytics-Platform
+    owner_display_name: null
+    name: LDaCa_Text_Analytics_Tools
+    main_branch: main
+# User guides, by their file name in guides/, in the order the Tool page shows them (ADR 0016).
+user_guides: []
+# Where each value came from (ADR 0008). No page shows this.
+sources:
+  path: draft cdl.yml, not yet on GitHub
+  name: CITATION.cff title
+  description: CITATION.cff abstract
+  authors: CITATION.cff authors
+  version: latest GitHub release
+  release_date: latest GitHub release
+  last_commit_at: GitHub settings
+  doi: CITATION.cff doi
+  archived: GitHub settings
+  launch_kind: draft cdl.yml, not yet on GitHub
+  open: draft cdl.yml, not yet on GitHub
+  supporting_repositories: draft cdl.yml, not yet on GitHub
+# Values staff rejected. They are never sent for review again (ADR 0005).
+rejected_values: []
+# Nights in a row something was not found (ADR 0006).
+missing_nights: {}

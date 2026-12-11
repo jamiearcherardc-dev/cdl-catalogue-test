@@ -1,0 +1,57 @@
+# Who this tool is (ADR 0004). The file name only helps people find it.
+main_location:
+  repository:
+    id: 1070481077
+    owner: unimelbmdap
+    owner_display_name: Melbourne Data Analytics Platform (MDAP)
+    name: cdl2-rocrates
+    main_branch: main
+  kind: repository
+  path: .
+# Its state, and its Tool page address, which staff set on approval and which never changes (ADR 0004).
+state: Published
+address: ro-crate-visualiser
+# Staff decisions, oldest first: what, who and when (ADR 0017).
+decisions:
+  - action: approved
+    reviewer: sample-reviewer
+    date: 2026-12-07
+# What the Tool page shows.
+name: "crategraph: Researcher-friendly tools for loading, exploring, and visualising RO-Crate data as network graphs"
+description: A Python toolkit for analysing and visualising research data collections stored in RO-Crates, with a focus on HASS and GLAM applications.
+authors:
+  - Melbourne Data Analytics Platform
+licence: Apache License 2.0
+version: v0.2.0
+release_date: 2026-10-30
+last_commit_at: 2026-12-06T22:57:58Z
+doi: 10.5281/zenodo.21696059
+doi_is_repositorys: false
+archived: false
+labels: []
+# How the tool launches in ARDC BinderHub (ADR 0008).
+launch:
+  kind: own repository
+  repository: null
+  open: null
+  can_launch: true
+# Other repositories the tool uses (ADR 0008).
+supporting_repositories: []
+# User guides, by their file name in guides/, in the order the Tool page shows them (ADR 0016).
+user_guides: []
+# Where each value came from (ADR 0008). No page shows this.
+sources:
+  path: cdl.yml
+  name: CITATION.cff title
+  description: GitHub About
+  authors: CITATION.cff authors
+  licence: GitHub settings
+  version: latest GitHub release
+  release_date: latest GitHub release
+  last_commit_at: GitHub settings
+  doi: CITATION.cff doi
+  archived: GitHub settings
+# Values staff rejected. They are never sent for review again (ADR 0005).
+rejected_values: []
+# Nights in a row something was not found (ADR 0006).
+missing_nights: {}

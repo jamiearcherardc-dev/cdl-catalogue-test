@@ -1,0 +1,4 @@
+# Page addresses of Deleted tools. They stay reserved for good, so no other tool can have them (ADR 0004).
+
+- address: discursis
+  deleted: 2026-12-07

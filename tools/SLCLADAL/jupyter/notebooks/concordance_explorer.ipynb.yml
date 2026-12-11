@@ -1,0 +1,64 @@
+# Who this tool is (ADR 0004). The file name only helps people find it.
+main_location:
+  repository:
+    id: 1192353964
+    owner: SLCLADAL
+    owner_display_name: The Language Technology and Data Analysis Laboratory
+    name: jupyter
+    main_branch: main
+  kind: file
+  path: notebooks/concordance_explorer.ipynb
+# Its state, and its Tool page address, which staff set on approval and which never changes (ADR 0004).
+state: Published
+address: concordance-explorer
+# Staff decisions, oldest first: what, who and when (ADR 0017).
+decisions:
+  - action: approved
+    reviewer: sample-reviewer
+    date: 2026-12-07
+# What the Tool page shows.
+name: Concordance Explorer
+description: "Schweinberger, Martin. (2026). LADAL Concordance Explorer (Version 2.0.1). Brisbane: The University of Queensland. https://ladal.edu.au/tools.html"
+authors: null
+licence: MIT License
+version: null
+release_date: null
+last_commit_at: 2026-04-08T23:51:50Z
+doi: null
+doi_is_repositorys: false
+archived: false
+labels: []
+# How the tool launches in ARDC BinderHub (ADR 0008).
+launch:
+  kind: environment
+  repository:
+    id: 1192346508
+    owner: SLCLADAL
+    owner_display_name: The Language Technology and Data Analysis Laboratory
+    name: jupyter-env
+    main_branch: main
+  open: null
+  can_launch: true
+# Other repositories the tool uses (ADR 0008).
+supporting_repositories:
+  - id: 1192346508
+    owner: SLCLADAL
+    owner_display_name: The Language Technology and Data Analysis Laboratory
+    name: jupyter-env
+    main_branch: main
+# User guides, by their file name in guides/, in the order the Tool page shows them (ADR 0016).
+user_guides: []
+# Where each value came from (ADR 0008). No page shows this.
+sources:
+  path: draft cdl.yml, not yet on GitHub
+  name: draft cdl.yml, not yet on GitHub
+  description: notebook first paragraph
+  licence: GitHub settings
+  last_commit_at: GitHub settings
+  archived: GitHub settings
+  launch_kind: draft cdl.yml, not yet on GitHub
+  supporting_repositories: draft cdl.yml, not yet on GitHub
+# Values staff rejected. They are never sent for review again (ADR 0005).
+rejected_values: []
+# Nights in a row something was not found (ADR 0006).
+missing_nights: {}
