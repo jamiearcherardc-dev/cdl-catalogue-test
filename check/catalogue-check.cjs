@@ -7367,6 +7367,8 @@ var import_node_path3 = require("node:path");
 // config.ts
 var databaseUrl = process.env.DATABASE_URL ?? "postgres://cdl@localhost:5432/cdl";
 var testDatabaseUrl = process.env.TEST_DATABASE_URL ?? "postgres://cdl@localhost:5432/cdl_test";
+var sitePath = process.env.SITE_PATH ?? "/cdl-site";
+var siteFolder = process.env.SITE_FOLDER ?? "out";
 var catalogueFolder = process.env.CATALOGUE_FOLDER ?? "specs/fixtures/sample-catalogue";
 var reservedAddressWords = ["new", "admin"];
 
