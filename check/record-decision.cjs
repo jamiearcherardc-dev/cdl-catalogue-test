@@ -7377,6 +7377,7 @@ var catalogueFolder = process.env.CATALOGUE_FOLDER ?? "specs/fixtures/sample-cat
 var displayTimeZone = "Australia/Sydney";
 var reservedAddressWords = ["new", "admin"];
 var pageAddressLength = { shortest: 3, longest: 60 };
+var missingNightsLimit = 4;
 
 // catalogue/check.ts
 var import_node_fs = require("node:fs");
@@ -7574,6 +7575,8 @@ function recordDecision({
     if (!(0, import_node_fs2.existsSync)((0, import_node_path2.join)(from, file))) continue;
     const document = (0, import_yaml3.parseDocument)((0, import_node_fs2.readFileSync)((0, import_node_path2.join)(from, file), "utf8"));
     if (document.get("state") !== "Awaiting review") continue;
+    const missing = Number(document.getIn(["missing_nights", "main_location"]) ?? 0);
+    if (decision2 === "declined" && missing >= missingNightsLimit) continue;
     document.set("state", decision2 === "approved" ? "Published" : "Declined");
     if (decision2 === "declined") {
       document.set("address", null);
@@ -7625,7 +7628,7 @@ try {
   });
   console.log(
     changed.length > 0 ? `Recorded "${decision}" by ${reviewer} in:
-${changed.map((file) => `- ${file}`).join("\n")}` : "The pull request added no new tool, so there is no decision to record."
+${changed.map((file) => `- ${file}`).join("\n")}` : "There is no decision to record: the pull request added no new tool, or the ingestion run closed it."
   );
 } catch (error) {
   console.error(error.message);
