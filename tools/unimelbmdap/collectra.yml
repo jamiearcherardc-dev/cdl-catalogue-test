@@ -23,7 +23,7 @@ authors: null
 licence: Apache License 2.0
 version: null
 release_date: null
-last_commit_at: 2026-12-06T23:48:46Z
+last_commit_at: 2026-12-14T01:28:40Z
 doi: null
 doi_is_repositorys: false
 archived: false
@@ -40,12 +40,12 @@ supporting_repositories: []
 user_guides: []
 # Where each value came from (ADR 0008). No page shows this.
 sources:
-  path: cdl.yml
-  name: README heading
   description: GitHub About
   licence: GitHub settings
   last_commit_at: GitHub settings
   archived: GitHub settings
+  path: cdl.yml
+  name: README heading
 # Values staff rejected. They are never sent for review again (ADR 0005).
 rejected_values: []
 # Nights in a row something was not found (ADR 0006).
