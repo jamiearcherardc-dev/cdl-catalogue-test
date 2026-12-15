@@ -18,7 +18,7 @@ decisions:
     date: 2026-12-07
 # What the Tool page shows.
 name: Hansard Data Browser (Notebook)
-description: A notebook based browser for compiled Hansard data.
+description: A notebook for browsing Hansard, as its maintainer now describes it.
 authors:
   - Samuel Hames
 licence: GNU Affero General Public License v3.0
