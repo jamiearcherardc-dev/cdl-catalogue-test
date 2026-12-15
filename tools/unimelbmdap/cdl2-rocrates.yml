@@ -24,7 +24,7 @@ authors:
 licence: Apache License 2.0
 version: v0.2.0
 release_date: 2026-10-30
-last_commit_at: 2026-12-06T22:57:58Z
+last_commit_at: 2026-12-07T02:48:49Z
 doi: 10.5281/zenodo.21696059
 doi_is_repositorys: false
 archived: false
@@ -41,8 +41,6 @@ supporting_repositories: []
 user_guides: []
 # Where each value came from (ADR 0008). No page shows this.
 sources:
-  path: cdl.yml
-  name: CITATION.cff title
   description: GitHub About
   authors: CITATION.cff authors
   licence: GitHub settings
@@ -51,6 +49,8 @@ sources:
   last_commit_at: GitHub settings
   doi: CITATION.cff doi
   archived: GitHub settings
+  path: cdl.yml
+  name: CITATION.cff title
 # Values staff rejected. They are never sent for review again (ADR 0005).
 rejected_values: []
 # Nights in a row something was not found (ADR 0006).
