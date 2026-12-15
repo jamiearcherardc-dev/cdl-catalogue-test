@@ -22,11 +22,8 @@ permissions:
   contents: write
   pull-requests: read
 
-# One at a time, so two decisions made close together are both kept.
-concurrency:
-  group: record-decision
-  cancel-in-progress: false
-
+# No concurrency group: GitHub keeps only one waiting run in a group and cancels the rest, which would lose decisions
+# when staff merge several pull requests close together. Instead each run retries its push (the last step).
 jobs:
   record:
     name: Record the decision
@@ -39,6 +36,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.base.ref }}
+          # The whole history, so a later decision can be put on top of another made at the same time.
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -67,4 +66,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Record the $DECISION decision from #$NUMBER"
-          git push origin "HEAD:$BASE"
+          # When another decision reached the branch first, put this one on top of it, check again, and retry.
+          for attempt in 1 2 3 4 5; do
+            if git push origin "HEAD:$BASE"; then exit 0; fi
+            sleep $((attempt * 5))
+            git pull --rebase origin "$BASE"
+            node check/catalogue-check.cjs .
+          done
+          echo "::error title=Record decision::Could not save the decision after 5 tries. Run this workflow again."
+          exit 1
