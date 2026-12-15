@@ -1,0 +1,70 @@
+# Records a staff decision (#119, ADR 0017), for the catalogue repositories: cdl-catalogue and cdl-catalogue-test.
+# When a pull request that adds a new tool is merged, its file becomes Published; when it is closed without merging,
+# its file is added as Declined. Either way the decision, the GitHub username that made it and the day are written
+# into the file, so staff only merge or close.
+#
+# This is the master copy, kept in cdl-prototype at catalogue/record-decision-workflow.yml. In each catalogue
+# repository it lives at .github/workflows/record-decision.yml, added by hand, because the cdl-catalogue-writer App
+# cannot change workflow files. Copy any change here to both by hand (docs/catalogue-repository.md).
+#
+# The script it runs, check/record-decision.cjs, is saved beside the catalogue check by the sync-catalogue-check
+# workflow in cdl-prototype.
+#
+# It runs from main's copy of this file, with a key that can write, so a pull request cannot change what it does.
+# The pull request's own files are only read, never run.
+name: Record decision
+
+on:
+  pull_request_target:
+    types: [closed]
+
+permissions:
+  contents: write
+  pull-requests: read
+
+# One at a time, so two decisions made close together are both kept.
+concurrency:
+  group: record-decision
+  cancel-in-progress: false
+
+jobs:
+  record:
+    name: Record the decision
+    runs-on: ubuntu-latest
+    env:
+      NUMBER: ${{ github.event.pull_request.number }}
+      BASE: ${{ github.event.pull_request.base.ref }}
+      DECISION: ${{ github.event.pull_request.merged && 'approved' || 'declined' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Get the pull request's files, to read only
+        run: |
+          git fetch --no-tags --depth=1 origin "refs/pull/$NUMBER/head"
+          git worktree add --detach "$RUNNER_TEMP/proposed" FETCH_HEAD
+      - name: List the files it adds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/files" \
+            --jq '.[] | select(.status == "added") | .filename' > "$RUNNER_TEMP/added.txt"
+      - name: Write the decision into each new tool's file
+        env:
+          REVIEWER: ${{ github.event.sender.login }}
+          DECIDED_AT: ${{ github.event.pull_request.closed_at }}
+        run: node check/record-decision.cjs . "$RUNNER_TEMP/proposed" "$RUNNER_TEMP/added.txt"
+      - name: Commit it
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No new tool, so nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record the $DECISION decision from #$NUMBER"
+          git push origin "HEAD:$BASE"
