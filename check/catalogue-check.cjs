@@ -7371,6 +7371,7 @@ var sitePath = process.env.SITE_PATH ?? "/cdl-site";
 var siteFolder = process.env.SITE_FOLDER ?? "out";
 var catalogueFolder = process.env.CATALOGUE_FOLDER ?? "specs/fixtures/sample-catalogue";
 var reservedAddressWords = ["new", "admin"];
+var pageAddressLength = { shortest: 3, longest: 60 };
 
 // catalogue/check.ts
 var import_node_fs = require("node:fs");
@@ -7519,10 +7520,10 @@ function checkCatalogue(folder2) {
     const address = tool.address;
     if (address === null || address === void 0) {
       if (tool.state === "Published") problem(file, "A Published tool needs a page address.");
-    } else if (typeof address !== "string" || !addressShape.test(address) || address.length < 3 || address.length > 60) {
+    } else if (typeof address !== "string" || !addressShape.test(address) || address.length < pageAddressLength.shortest || address.length > pageAddressLength.longest) {
       problem(
         file,
-        `The page address "${address}" is not allowed. A page address may use only lowercase letters, numbers and single hyphens, 3 to 60 characters, with no hyphen at the start or end (ADR 0004).`
+        `The page address "${address}" is not allowed. A page address may use only lowercase letters, numbers and single hyphens, ${pageAddressLength.shortest} to ${pageAddressLength.longest} characters, with no hyphen at the start or end (ADR 0004).`
       );
     } else if (reservedAddressWords.includes(address)) {
       problem(file, `The page address "${address}" is reserved for the rest of CDL (ADR 0004).`);

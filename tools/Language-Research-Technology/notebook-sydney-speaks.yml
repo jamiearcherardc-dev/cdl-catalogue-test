@@ -10,7 +10,7 @@ main_location:
   path: .
 # Its state, and its Tool page address, which staff set on approval and which never changes (ADR 0004).
 state: Awaiting review
-address: null
+address: notebook-sydney-speaks
 # Staff decisions, oldest first: what, who and when (ADR 0017).
 decisions: []
 # What the Tool page shows.
