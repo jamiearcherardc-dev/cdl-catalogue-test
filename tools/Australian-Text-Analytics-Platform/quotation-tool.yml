@@ -18,7 +18,7 @@ decisions:
     date: 2026-12-07
 # What the Tool page shows.
 name: Quotation Tool
-description: A tool to extract quotes and other useful information from a text.
+description: A tool to extract quotes and other useful information from a newspaper article/corpus
 authors:
   - Sony Jufri
   - Chao Sun
@@ -45,14 +45,14 @@ user_guides:
     source: LDaCA tool list
 # Where each value came from (ADR 0008). No page shows this.
 sources:
-  name: CITATION.cff title
-  description: GitHub About
+  description: LDaCA tool list
   authors: CITATION.cff authors
   licence: GitHub settings
   version: CITATION.cff version and date-released
   release_date: CITATION.cff version and date-released
   last_commit_at: GitHub settings
   archived: GitHub settings
+  name: CITATION.cff title
 # Values staff rejected. They are never sent for review again (ADR 0005).
 rejected_values:
   - field: name
