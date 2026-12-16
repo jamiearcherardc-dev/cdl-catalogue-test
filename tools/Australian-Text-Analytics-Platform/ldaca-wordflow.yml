@@ -23,9 +23,9 @@ authors:
   - Senhui Guo
   - Chao Sun
 licence: null
-version: v0.7.22
-release_date: 2026-11-20
-last_commit_at: 2026-11-19T21:29:29Z
+version: v0.7.25
+release_date: 2026-12-10
+last_commit_at: 2026-12-09T19:48:17Z
 doi: 10.5281/zenodo.20408328
 doi_is_repositorys: false
 archived: false
@@ -53,8 +53,6 @@ supporting_repositories:
 user_guides: []
 # Where each value came from (ADR 0008). No page shows this.
 sources:
-  path: draft cdl.yml, not yet on GitHub
-  name: CITATION.cff title
   description: CITATION.cff abstract
   authors: CITATION.cff authors
   version: latest GitHub release
@@ -62,6 +60,8 @@ sources:
   last_commit_at: GitHub settings
   doi: CITATION.cff doi
   archived: GitHub settings
+  path: draft cdl.yml, not yet on GitHub
+  name: CITATION.cff title
   launch_kind: draft cdl.yml, not yet on GitHub
   open: draft cdl.yml, not yet on GitHub
   supporting_repositories: draft cdl.yml, not yet on GitHub

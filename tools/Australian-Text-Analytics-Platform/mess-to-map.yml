@@ -41,10 +41,10 @@ supporting_repositories: []
 user_guides: []
 # Where each value came from (ADR 0008). No page shows this.
 sources:
-  name: README heading
   description: README first paragraph
   last_commit_at: GitHub settings
   archived: GitHub settings
+  name: README heading
 # Values staff rejected. They are never sent for review again (ADR 0005).
 rejected_values: []
 # Nights in a row something was not found (ADR 0006).
