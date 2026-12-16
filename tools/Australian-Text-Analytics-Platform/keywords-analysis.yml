@@ -1,0 +1,56 @@
+# Who this tool is (ADR 0004). The file name only helps people find it.
+main_location:
+  repository:
+    id: 550519353
+    owner: Australian-Text-Analytics-Platform
+    owner_display_name: null
+    name: keywords-analysis
+    main_branch: main
+  kind: repository
+  path: .
+# Its state, and its Tool page address, which staff set on approval and which never changes (ADR 0004).
+state: Awaiting review
+address: keywords-analysis
+# Staff decisions, oldest first: what, who and when (ADR 0017).
+decisions: []
+# What the Tool page shows.
+name: Keywords Analysis
+description: Tool to analyse words in a collection of corpus and identify whether certain words are over or under-represented in a particular corpus compared to their representation in other corpus
+authors:
+  - Sony Jufri
+  - Chao Sun
+licence: Apache License 2.0
+version: "1.0"
+release_date: 2023-02-09
+last_commit_at: 2026-11-20T09:34:27Z
+doi: null
+doi_is_repositorys: false
+archived: true
+labels:
+  - archived
+# How the tool launches in ARDC BinderHub (ADR 0008).
+launch:
+  kind: own repository
+  repository: null
+  open: null
+  can_launch: true
+# Other repositories the tool uses (ADR 0008).
+supporting_repositories: []
+# User guides, by their file name in guides/, in the order the Tool page shows them (ADR 0016).
+user_guides:
+  - guide: keywords-help-pages
+    source: LDaCA tool list
+# Where each value came from (ADR 0008). No page shows this.
+sources:
+  name: LDaCA tool list
+  description: LDaCA tool list
+  authors: CITATION.cff authors
+  licence: GitHub settings
+  version: CITATION.cff version and date-released
+  release_date: CITATION.cff version and date-released
+  last_commit_at: GitHub settings
+  archived: GitHub settings
+# Values staff rejected. They are never sent for review again (ADR 0005).
+rejected_values: []
+# Nights in a row something was not found (ADR 0006).
+missing_nights: {}
