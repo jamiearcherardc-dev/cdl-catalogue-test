@@ -61,4 +61,5 @@ sources:
 # Values staff rejected. They are never sent for review again (ADR 0005).
 rejected_values: []
 # Nights in a row something was not found (ADR 0006).
-missing_nights: {}
+missing_nights:
+  main_location: 1
