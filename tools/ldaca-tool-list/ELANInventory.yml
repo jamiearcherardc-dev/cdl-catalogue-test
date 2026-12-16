@@ -1,0 +1,19 @@
+# Who this tool is (ADR 0004). The file name only helps people find it.
+main_location:
+  ldaca_tool_list_entry: arcp://name,ELANInventory
+# Its state, and its Tool page address, which staff set on approval and which never changes (ADR 0004).
+state: Awaiting review
+address: elan-inventory
+# Staff decisions, oldest first: what, who and when (ADR 0017).
+decisions: []
+# What the Tool page shows.
+name: ELAN Inventory
+description: Web application to access the inventory of a transcription collection and to create config files to load a collection into ANNIS
+publishers:
+  - Australian National University
+# Where the Tool page links, in place of Launch (ADR 0015).
+link: https://www.gerlingo.com/config_maker.html
+# Values staff rejected. They are never sent for review again (ADR 0005).
+rejected_values: []
+# Nights in a row something was not found (ADR 0006).
+missing_nights: {}
