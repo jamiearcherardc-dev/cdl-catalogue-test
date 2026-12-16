@@ -7372,6 +7372,7 @@ var siteFolder = process.env.SITE_FOLDER ?? "out";
 var catalogueFolder = process.env.CATALOGUE_FOLDER ?? "specs/fixtures/sample-catalogue";
 var reservedAddressWords = ["new", "admin"];
 var pageAddressLength = { shortest: 3, longest: 60 };
+var catalogueLastUpdated = process.env.CATALOGUE_LAST_UPDATED || void 0;
 
 // catalogue/check.ts
 var import_node_fs = require("node:fs");

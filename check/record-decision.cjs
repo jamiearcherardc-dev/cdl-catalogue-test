@@ -7378,6 +7378,7 @@ var displayTimeZone = "Australia/Sydney";
 var reservedAddressWords = ["new", "admin"];
 var pageAddressLength = { shortest: 3, longest: 60 };
 var missingNightsLimit = 4;
+var catalogueLastUpdated = process.env.CATALOGUE_LAST_UPDATED || void 0;
 
 // catalogue/check.ts
 var import_node_fs = require("node:fs");
