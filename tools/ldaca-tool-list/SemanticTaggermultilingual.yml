@@ -1,0 +1,21 @@
+# Who this tool is (ADR 0004). The file name only helps people find it.
+main_location:
+  ldaca_tool_list_entry: arcp://name,SemanticTaggermultilingual
+# Its state, and its Tool page address, which staff set on approval and which never changes (ADR 0004).
+state: Awaiting review
+address: semantic-tagger-multilingual
+# Staff decisions, oldest first: what, who and when (ADR 0017).
+decisions: []
+# What the Tool page shows.
+name: Semantic Tagger (multilingual)
+description: With the multilingual Semantic Tagger, you can use Python Multilingual Ucrel Semantic Analysis System (PyMUSAS) to tag your text so you can extract token level semantic tags from the tagged text. Supports Chinese, Italian and Spanish languages.
+publishers:
+  - The University of Sydney
+  - Sydney Informatics Hub
+  - Sydney Corpus Lab
+# Where the Tool page links, in place of Launch (ADR 0015).
+link: https://github.com/Australian-Text-Analytics-Platform/semantic-tagger/tree/multi-lingual
+# Values staff rejected. They are never sent for review again (ADR 0005).
+rejected_values: []
+# Nights in a row something was not found (ADR 0006).
+missing_nights: {}
