@@ -1,0 +1,57 @@
+# Who this tool is (ADR 0004). The file name only helps people find it.
+main_location:
+  repository:
+    id: 547014498
+    owner: Australian-Text-Analytics-Platform
+    owner_display_name: null
+    name: document-similarity
+    main_branch: main
+  kind: repository
+  path: .
+# Its state, and its Tool page address, which staff set on approval and which never changes (ADR 0004).
+state: Awaiting review
+address: document-similarity
+# Staff decisions, oldest first: what, who and when (ADR 0017).
+decisions: []
+# What the Tool page shows.
+name: Document Similarity
+description: Identifies identical and similar text in a corpus
+authors:
+  - Sony Jufri
+  - Chao Sun
+licence: Apache License 2.0
+version: v1.4.0
+release_date: 2026-11-20
+last_commit_at: 2026-11-20T10:28:00Z
+doi: 10.5281/zenodo.20542430
+doi_is_repositorys: false
+archived: true
+labels:
+  - archived
+# How the tool launches in ARDC BinderHub (ADR 0008).
+launch:
+  kind: own repository
+  repository: null
+  open: null
+  can_launch: true
+# Other repositories the tool uses (ADR 0008).
+supporting_repositories: []
+# User guides, by their file name in guides/, in the order the Tool page shows them (ADR 0016).
+user_guides:
+  - guide: docsim-help-pages
+    source: LDaCA tool list
+# Where each value came from (ADR 0008). No page shows this.
+sources:
+  name: LDaCA tool list
+  description: LDaCA tool list
+  authors: CITATION.cff authors
+  licence: GitHub settings
+  version: latest GitHub release
+  release_date: latest GitHub release
+  last_commit_at: GitHub settings
+  doi: CITATION.cff doi
+  archived: GitHub settings
+# Values staff rejected. They are never sent for review again (ADR 0005).
+rejected_values: []
+# Nights in a row something was not found (ADR 0006).
+missing_nights: {}
