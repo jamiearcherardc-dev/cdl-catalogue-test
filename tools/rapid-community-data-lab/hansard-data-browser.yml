@@ -1,0 +1,52 @@
+# Who this tool is (ADR 0004). The file name only helps people find it.
+main_location:
+  repository:
+    id: 1361973499
+    owner: rapid-community-data-lab
+    owner_display_name: RAPID-CDL
+    name: hansard-data-browser
+    main_branch: main
+  kind: repository
+  path: .
+# Its state, and its Tool page address, which staff set on approval and which never changes (ADR 0004).
+state: Awaiting review
+address: hansard-data-browser-notebook
+# Staff decisions, oldest first: what, who and when (ADR 0017).
+decisions: []
+# What the Tool page shows.
+name: Hansard Data Browser (Notebook)
+description: A notebook based browser for compiled Hansard data.
+authors:
+  - Samuel Hames
+licence: GNU Affero General Public License v3.0
+version: v0.0.2
+release_date: 2026-12-03
+last_commit_at: 2026-12-03T06:08:00Z
+doi: null
+doi_is_repositorys: false
+archived: false
+labels: []
+# How the tool launches in ARDC BinderHub (ADR 0008).
+launch:
+  kind: own repository
+  repository: null
+  open: null
+  can_launch: true
+# Other repositories the tool uses (ADR 0008).
+supporting_repositories: []
+# User guides, by their file name in guides/, in the order the Tool page shows them (ADR 0016).
+user_guides: []
+# Where each value came from (ADR 0008). No page shows this.
+sources:
+  name: CITATION.cff title
+  description: GitHub About
+  authors: CITATION.cff authors
+  licence: GitHub settings
+  version: latest GitHub release
+  release_date: latest GitHub release
+  last_commit_at: GitHub settings
+  archived: GitHub settings
+# Values staff rejected. They are never sent for review again (ADR 0005).
+rejected_values: []
+# Nights in a row something was not found (ADR 0006).
+missing_nights: {}
