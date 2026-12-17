@@ -1,4 +1,4 @@
-# Who this tool is (ADR 0004). The file name only helps people find it.
+# Who this tool is (ADR 0004). The file name only helps people find it. If a newly found tool is one that moved inside its repository, staff join it to its old record by adding the "joins:" line its pull request gives, before merging (ADR 0005).
 main_location:
   repository:
     id: 1108041938
@@ -23,7 +23,7 @@ authors: null
 licence: null
 version: null
 release_date: null
-last_commit_at: 2026-09-28T04:40:29Z
+last_commit_at: 2026-12-08T01:05:38Z
 doi: null
 doi_is_repositorys: false
 archived: false
@@ -48,16 +48,14 @@ supporting_repositories:
     name: omeka-s-docker
     main_branch: main
 # User guides, by their file name in guides/, in the order the Tool page shows them (ADR 0016).
-user_guides:
-  - guide: curated-collections-omeka-documentation
-    source: draft cdl.yml, not yet on GitHub
+user_guides: []
 # Where each value came from (ADR 0008). No page shows this.
 sources:
-  path: draft cdl.yml, not yet on GitHub
-  name: README heading
   description: GitHub About
   last_commit_at: GitHub settings
   archived: GitHub settings
+  path: draft cdl.yml, not yet on GitHub
+  name: README heading
   supporting_repositories: draft cdl.yml, not yet on GitHub
 # Values staff rejected. They are never sent for review again (ADR 0005).
 rejected_values: []
