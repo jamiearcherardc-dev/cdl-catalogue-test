@@ -1,0 +1,19 @@
+# Who this tool is (ADR 0004). The file name only helps people find it. If a newly found tool is one that moved inside its repository, staff join it to its old record by adding the "joins:" line its pull request gives, before merging (ADR 0005).
+main_location:
+  ldaca_tool_list_entry: arcp://name,ELANAnnotationSplitter
+# Its state, and its Tool page address, which staff set on approval and which never changes (ADR 0004).
+state: Awaiting review
+address: elan-annotation-splitter
+# Staff decisions, oldest first: what, who and when (ADR 0017).
+decisions: []
+# What the Tool page shows.
+name: ELAN Annotation Splitter
+description: Allows to split annotations context depending across a folder full of Elan files. This is a standalone desktop appplication for PC and Mac, not a notebook
+publishers:
+  - Australian National University
+# Where the Tool page links, in place of Launch (ADR 0015).
+link: https://github.com/Supertyp/ELAN_apps/
+# Values staff rejected. They are never sent for review again (ADR 0005).
+rejected_values: []
+# Nights in a row something was not found (ADR 0006).
+missing_nights: {}
