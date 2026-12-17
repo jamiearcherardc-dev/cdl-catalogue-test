@@ -1,0 +1,52 @@
+# Who this tool is (ADR 0004). The file name only helps people find it. If a newly found tool is one that moved inside its repository, staff join it to its old record by adding the "joins:" line its pull request gives, before merging (ADR 0005).
+main_location:
+  repository:
+    id: 1070481077
+    owner: unimelbmdap
+    owner_display_name: Melbourne Data Analytics Platform (MDAP)
+    name: cdl2-rocrates
+    main_branch: main
+  kind: file
+  path: notebooks/basic-nlp-with-text-records.ipynb
+# Its state, and its Tool page address, which staff set on approval and which never changes (ADR 0004).
+state: Awaiting review
+address: basic-nlp-with-text-records
+# Staff decisions, oldest first: what, who and when (ADR 0017).
+decisions: []
+# What the Tool page shows.
+name: Basic NLP with text records
+description: A simple handoff from crategraph to NLP tools.
+authors:
+  - Melbourne Data Analytics Platform
+licence: Apache License 2.0
+version: null
+release_date: null
+last_commit_at: 2026-12-07T02:48:49Z
+doi: 10.5281/zenodo.21696059
+doi_is_repositorys: true
+archived: false
+labels: []
+# How the tool launches in ARDC BinderHub (ADR 0008).
+launch:
+  kind: own repository
+  repository: null
+  open: null
+  can_launch: true
+# Other repositories the tool uses (ADR 0008).
+supporting_repositories: []
+# User guides, by their file name in guides/, in the order the Tool page shows them (ADR 0016).
+user_guides: []
+# Where each value came from (ADR 0008). No page shows this.
+sources:
+  path: cdl.yml
+  name: notebook heading
+  description: notebook first paragraph
+  authors: CITATION.cff authors
+  licence: GitHub settings
+  last_commit_at: GitHub settings
+  doi: CITATION.cff doi
+  archived: GitHub settings
+# Values staff rejected. They are never sent for review again (ADR 0005).
+rejected_values: []
+# Nights in a row something was not found (ADR 0006).
+missing_nights: {}
