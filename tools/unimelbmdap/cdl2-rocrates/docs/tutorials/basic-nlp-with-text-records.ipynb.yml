@@ -1,4 +1,4 @@
-# Who this tool is (ADR 0004). The file name only helps people find it.
+# Who this tool is (ADR 0004). The file name only helps people find it. If a newly found tool is one that moved inside its repository, staff join it to its old record by adding the "joins:" line its pull request gives, before merging (ADR 0005).
 main_location:
   repository:
     id: 1070481077
@@ -52,4 +52,5 @@ sources:
 # Values staff rejected. They are never sent for review again (ADR 0005).
 rejected_values: []
 # Nights in a row something was not found (ADR 0006).
-missing_nights: {}
+missing_nights:
+  main_location: 1
