@@ -50,3 +50,4 @@ sources:
 rejected_values: []
 # Nights in a row something was not found (ADR 0006).
 missing_nights: {}
+joins: tools/unimelbmdap/cdl2-rocrates/docs/tutorials/basic-nlp-with-text-records.ipynb.yml
