@@ -7381,6 +7381,7 @@ var import_yaml2 = __toESM(require_dist());
 
 // catalogue/files.ts
 var import_yaml = __toESM(require_dist());
+var staffHidAction = "hidden";
 var toolsFolder = "tools";
 var guidesFolder = "guides";
 var reservedAddressesFile = "reserved-addresses.yml";
@@ -7394,8 +7395,49 @@ function linkOnlyFileName(identifier) {
 function toolFileBase(owner, repository, kind, path) {
   return [owner, repository, ...kind === "repository" ? [] : path.split("/")].join("/");
 }
+var joinsField = "joins";
+var toolFileComments = {
+  main_location: ` Who this tool is (ADR 0004). The file name only helps people find it. If a newly found tool is one that moved inside its repository, staff join it to its old record by adding the "${joinsField}:" line its pull request gives, before merging (ADR 0005).`,
+  state: " Its state, and its Tool page address, which staff set on approval and which never changes (ADR 0004).",
+  decisions: " Staff decisions, oldest first: what, who and when (ADR 0017).",
+  name: " What the Tool page shows.",
+  link: " Where the Tool page links, in place of Launch (ADR 0015).",
+  launch: " How the tool launches in ARDC BinderHub (ADR 0008).",
+  supporting_repositories: " Other repositories the tool uses (ADR 0008).",
+  user_guides: " User guides, by their file name in guides/, in the order the Tool page shows them (ADR 0016).",
+  sources: " Where each value came from (ADR 0008). No page shows this.",
+  rejected_values: " Values staff rejected. They are never sent for review again (ADR 0005).",
+  missing_nights: " Nights in a row something was not found (ADR 0006)."
+};
 
 // catalogue/check.ts
+function joinTargetOf(tool) {
+  const location = tool.main_location ?? {};
+  return {
+    repositoryId: "ldaca_tool_list_entry" in location ? void 0 : location.repository?.id,
+    state: tool.state,
+    lastAction: Array.isArray(tool.decisions) ? tool.decisions.at(-1)?.action : void 0,
+    missingNights: Number(tool.missing_nights?.main_location ?? 0),
+    name: tool.name,
+    address: tool.address
+  };
+}
+function joinRefusal(joins, repositoryId, target) {
+  const line = `The ${joinsField}: line names ${JSON.stringify(joins)}`;
+  if (Array.isArray(joins)) return `${line}, but a tool can join only one other tool. Keep one.`;
+  if (!target)
+    return `${line}, but no tool in the catalogue matches the join. Copy the line again from the pull request.`;
+  if (repositoryId === void 0 || target.repositoryId !== repositoryId) {
+    return `${line}, but a tool can only join one in its own repository.`;
+  }
+  if (target.lastAction === staffHidAction) return `${line}, but staff hid that tool, so it cannot be joined.`;
+  if (target.state !== "Published" && target.state !== "Hidden") {
+    return `${line}, which is ${target.state}, but only a Published or Hidden tool can be joined.`;
+  }
+  if (target.missingNights < 1)
+    return `${line}, but CDL can still find that tool: that tool is still found, so it has not moved.`;
+  return null;
+}
 var addressShape = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 function withoutHyphens(address) {
   return address.replaceAll("-", "");
@@ -7405,11 +7447,19 @@ function yamlFilesIn(folder2) {
   if (!(0, import_node_fs.existsSync)(folder2)) return [];
   return (0, import_node_fs.readdirSync)(folder2, { recursive: true, encoding: "utf8" }).filter((path) => path.endsWith(".yml")).map((path) => path.split(import_node_path.sep).join("/")).sort();
 }
-function checkCatalogue(folder2) {
+function catalogueCheck(folder2) {
   const problems = [];
+  const notes = [];
   const problem = (file, reason) => problems.push({ file, reason });
+  const joinedTwice = /* @__PURE__ */ new Set();
   const read = (file) => {
-    const document = (0, import_yaml2.parseDocument)((0, import_node_fs.readFileSync)((0, import_node_path.join)(folder2, file), "utf8"));
+    const text = (0, import_node_fs.readFileSync)((0, import_node_path.join)(folder2, file), "utf8");
+    let document = (0, import_yaml2.parseDocument)(text);
+    const twoJoins = document.errors.length > 0 && document.errors.every((one) => one.code === "DUPLICATE_KEY" && text.startsWith(`${joinsField}:`, one.pos[0]));
+    if (twoJoins) {
+      joinedTwice.add(file);
+      document = (0, import_yaml2.parseDocument)(text, { uniqueKeys: false });
+    }
     const [error] = document.errors;
     if (error) {
       const line = error.linePos?.[0].line;
@@ -7450,6 +7500,9 @@ function checkCatalogue(folder2) {
   }
   const mainLocations = /* @__PURE__ */ new Map();
   const addresses = /* @__PURE__ */ new Map();
+  const clashes = [];
+  const toolFiles = /* @__PURE__ */ new Map();
+  const joiners = [];
   const repositories = /* @__PURE__ */ new Map();
   const compareRepository = (file, repository) => {
     if (!repository) return;
@@ -7480,6 +7533,11 @@ function checkCatalogue(folder2) {
     }
     let identity;
     let expected;
+    const target = joinTargetOf(tool);
+    toolFiles.set(file, target);
+    if (joinsField in tool) {
+      joiners.push({ file, joins: tool[joinsField], repositoryId: target.repositoryId });
+    }
     if ("ldaca_tool_list_entry" in location) {
       const identifier = String(location.ldaca_tool_list_entry);
       identity = `list:${identifier}`;
@@ -7536,9 +7594,7 @@ function checkCatalogue(folder2) {
     } else {
       const other = addresses.get(withoutHyphens(address));
       if (other) {
-        const reason = (own, otherFile, otherAddress) => `The page address "${own}" is already used by another tool, ${otherFile} ("${otherAddress}"), with hyphens ignored (ADR 0004). Choose another.`;
-        problem(file, reason(address, other.file, other.address));
-        problem(other.file, reason(other.address, file, address));
+        clashes.push({ file, address, other });
       } else {
         addresses.set(withoutHyphens(address), { file, address });
       }
@@ -7549,7 +7605,27 @@ function checkCatalogue(folder2) {
       }
     }
   }
-  return problems;
+  const joined = /* @__PURE__ */ new Map();
+  for (const { file, joins, repositoryId } of joiners) {
+    const target = typeof joins === "string" ? toolFiles.get(joins) : void 0;
+    const refusal = joinedTwice.has(file) ? `The tool file has more than one ${joinsField}: line, but a tool can join only one other tool. Keep one.` : joinRefusal(joins, repositoryId, target);
+    if (refusal) {
+      problem(file, refusal);
+      continue;
+    }
+    joined.set(file, joins);
+    notes.push({
+      file,
+      note: `Merging joins this tool to "${target.name}" (${joins}), keeping the page address "${target.address}" and its decisions.`
+    });
+  }
+  for (const { file, address, other } of clashes) {
+    if (joined.get(file) === other.file || joined.get(other.file) === file) continue;
+    const reason = (own, otherFile, otherAddress) => `The page address "${own}" is already used by another tool, ${otherFile} ("${otherAddress}"), with hyphens ignored (ADR 0004). Choose another.`;
+    problem(file, reason(address, other.file, other.address));
+    problem(other.file, reason(other.address, file, address));
+  }
+  return { problems, notes };
 }
 
 // catalogue/check-github.ts
@@ -7615,7 +7691,7 @@ async function checkRepositoriesOnGitHub(folder2, token) {
 var askGitHub = process.argv.includes("--github");
 var folder = process.argv.slice(2).find((argument) => !argument.startsWith("--")) ?? catalogueFolder;
 async function main() {
-  const problems = checkCatalogue(folder);
+  const { problems, notes } = catalogueCheck(folder);
   if (askGitHub) problems.push(...await checkRepositoriesOnGitHub(folder, process.env.GITHUB_TOKEN));
   if (problems.length === 0) {
     console.log(`The catalogue in ${folder} passes the check.`);
@@ -7623,7 +7699,8 @@ async function main() {
     console.error(`The catalogue in ${folder} has ${problems.length} problem${problems.length === 1 ? "" : "s"}:`);
     for (const { file, reason } of problems) console.error(`- ${file}: ${reason}`);
   }
-  if (process.env.GITHUB_ACTIONS === "true") reportToGitHub(problems);
+  for (const { file, note } of notes) console.log(`- ${file}: ${note}`);
+  if (process.env.GITHUB_ACTIONS === "true") reportToGitHub(problems, notes);
   if (problems.length > 0) process.exit(1);
 }
 main().catch((error) => {
@@ -7631,7 +7708,7 @@ main().catch((error) => {
   if (process.env.GITHUB_ACTIONS === "true") console.log(`::error title=Catalogue check::${error.message}`);
   process.exit(1);
 });
-function reportToGitHub(found) {
+function reportToGitHub(found, notes) {
   const escape = (text) => text.replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
   const escapeProperty = (text) => escape(text).replaceAll(":", "%3A").replaceAll(",", "%2C");
   const fromRepository = (file) => (0, import_node_path3.relative)(process.cwd(), (0, import_node_path3.join)(folder, file)).split(import_node_path3.sep).join("/");
@@ -7650,5 +7727,10 @@ Fix each file below, then push the change to this pull request.
 | File | Problem |
 | --- | --- |
 ` + found.map(({ file, reason }) => `| ${cell(fromRepository(file))} | ${cell(reason)} |`).join("\n") + "\n"
+  );
+  if (notes.length === 0) return;
+  (0, import_node_fs3.appendFileSync)(
+    summaryFile,
+    "\n## What merging will do\n\n| File | When merged |\n| --- | --- |\n" + notes.map(({ file, note }) => `| ${cell(fromRepository(file))} | ${cell(note)} |`).join("\n") + "\n"
   );
 }
