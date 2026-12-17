@@ -1,0 +1,50 @@
+# Who this tool is (ADR 0004). The file name only helps people find it. If a newly found tool is one that moved inside its repository, staff join it to its old record by adding the "joins:" line its pull request gives, before merging (ADR 0005).
+main_location:
+  repository:
+    id: 470841889
+    owner: Australian-Text-Analytics-Platform
+    owner_display_name: null
+    name: discursis
+    main_branch: master
+  kind: repository
+  path: .
+# Its state, and its Tool page address, which staff set on approval and which never changes (ADR 0004).
+state: Awaiting review
+address: discursis
+# Staff decisions, oldest first: what, who and when (ADR 0017).
+decisions: []
+# What the Tool page shows.
+name: Discursis
+description: A conversational analysis and visualisation tool
+authors: null
+licence: MIT License
+version: null
+release_date: null
+last_commit_at: 2026-09-08T04:31:15Z
+doi: null
+doi_is_repositorys: false
+archived: false
+labels: []
+# How the tool launches in ARDC BinderHub (ADR 0008).
+launch:
+  kind: own repository
+  repository: null
+  open: null
+  can_launch: true
+# Other repositories the tool uses (ADR 0008).
+supporting_repositories: []
+# User guides, by their file name in guides/, in the order the Tool page shows them (ADR 0016).
+user_guides:
+  - guide: discursis-user-guide
+    source: LDaCA tool list
+# Where each value came from (ADR 0008). No page shows this.
+sources:
+  name: LDaCA tool list
+  description: LDaCA tool list
+  licence: GitHub settings
+  last_commit_at: GitHub settings
+  archived: GitHub settings
+# Values staff rejected. They are never sent for review again (ADR 0005).
+rejected_values: []
+# Nights in a row something was not found (ADR 0006).
+missing_nights: {}
