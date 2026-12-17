@@ -18,7 +18,7 @@ decisions:
     date: 2026-12-07
 # What the Tool page shows.
 name: Quotation Tool
-description: A tool to extract quotes and other useful information from a text.
+description: A description changed by staff, for a test.
 authors:
   - Sony Jufri
   - Chao Sun
