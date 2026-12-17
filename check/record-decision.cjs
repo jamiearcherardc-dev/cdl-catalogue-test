@@ -43,7 +43,7 @@ var require_identity = __commonJS({
     var NODE_TYPE = /* @__PURE__ */ Symbol.for("yaml.node.type");
     var isAlias = (node) => !!node && typeof node === "object" && node[NODE_TYPE] === ALIAS;
     var isDocument = (node) => !!node && typeof node === "object" && node[NODE_TYPE] === DOC;
-    var isMap2 = (node) => !!node && typeof node === "object" && node[NODE_TYPE] === MAP;
+    var isMap3 = (node) => !!node && typeof node === "object" && node[NODE_TYPE] === MAP;
     var isPair = (node) => !!node && typeof node === "object" && node[NODE_TYPE] === PAIR;
     var isScalar2 = (node) => !!node && typeof node === "object" && node[NODE_TYPE] === SCALAR;
     var isSeq2 = (node) => !!node && typeof node === "object" && node[NODE_TYPE] === SEQ;
@@ -79,7 +79,7 @@ var require_identity = __commonJS({
     exports2.isAlias = isAlias;
     exports2.isCollection = isCollection;
     exports2.isDocument = isDocument;
-    exports2.isMap = isMap2;
+    exports2.isMap = isMap3;
     exports2.isNode = isNode;
     exports2.isPair = isPair;
     exports2.isScalar = isScalar2;
@@ -4191,9 +4191,9 @@ var require_resolve_flow_collection = __commonJS({
     var blockMsg = "Block collections are not allowed within flow collections";
     var isBlock = (token) => token && (token.type === "block-map" || token.type === "block-seq");
     function resolveFlowCollection({ composeNode, composeEmptyNode }, ctx, fc, onError, tag) {
-      const isMap2 = fc.start.source === "{";
-      const fcName = isMap2 ? "flow map" : "flow sequence";
-      const NodeClass = tag?.nodeClass ?? (isMap2 ? YAMLMap.YAMLMap : YAMLSeq.YAMLSeq);
+      const isMap3 = fc.start.source === "{";
+      const fcName = isMap3 ? "flow map" : "flow sequence";
+      const NodeClass = tag?.nodeClass ?? (isMap3 ? YAMLMap.YAMLMap : YAMLSeq.YAMLSeq);
       const coll = new NodeClass(ctx.schema);
       coll.flow = true;
       const atRoot = ctx.atRoot;
@@ -4229,7 +4229,7 @@ var require_resolve_flow_collection = __commonJS({
             offset = props.end;
             continue;
           }
-          if (!isMap2 && ctx.options.strict && utilContainsNewline.containsNewline(key))
+          if (!isMap3 && ctx.options.strict && utilContainsNewline.containsNewline(key))
             onError(
               key,
               // checked by containsNewline()
@@ -4269,7 +4269,7 @@ var require_resolve_flow_collection = __commonJS({
             }
           }
         }
-        if (!isMap2 && !sep2 && !props.found) {
+        if (!isMap3 && !sep2 && !props.found) {
           const valueNode = value ? composeNode(ctx, value, props, onError) : composeEmptyNode(ctx, props.end, sep2, null, props, onError);
           coll.items.push(valueNode);
           offset = valueNode.range[2];
@@ -4292,7 +4292,7 @@ var require_resolve_flow_collection = __commonJS({
             startOnNewline: false
           });
           if (valueProps.found) {
-            if (!isMap2 && !props.found && ctx.options.strict) {
+            if (!isMap3 && !props.found && ctx.options.strict) {
               if (sep2)
                 for (const st of sep2) {
                   if (st === valueProps.found)
@@ -4324,7 +4324,7 @@ var require_resolve_flow_collection = __commonJS({
           const pair = new Pair.Pair(keyNode, valueNode);
           if (ctx.options.keepSourceTokens)
             pair.srcToken = collItem;
-          if (isMap2) {
+          if (isMap3) {
             const map = coll;
             if (utilMapIncludes.mapIncludes(ctx, map.items, keyNode))
               onError(keyStart, "DUPLICATE_KEY", "Map keys must be unique");
@@ -4340,7 +4340,7 @@ var require_resolve_flow_collection = __commonJS({
           offset = valueNode ? valueNode.range[2] : valueProps.end;
         }
       }
-      const expectedEnd = isMap2 ? "}" : "]";
+      const expectedEnd = isMap3 ? "}" : "]";
       const [ce, ...ee] = fc.end;
       let cePos = offset;
       if (ce?.source === expectedEnd)
@@ -7260,7 +7260,7 @@ var require_public_api = __commonJS({
       }
       return doc;
     }
-    function parse2(src, reviver, options) {
+    function parse3(src, reviver, options) {
       let _reviver = void 0;
       if (typeof reviver === "function") {
         _reviver = reviver;
@@ -7301,7 +7301,7 @@ var require_public_api = __commonJS({
         return value.toString(options);
       return new Document2.Document(value, _replacer, options).toString(options);
     }
-    exports2.parse = parse2;
+    exports2.parse = parse3;
     exports2.parseAllDocuments = parseAllDocuments;
     exports2.parseDocument = parseDocument3;
     exports2.stringify = stringify;
@@ -7387,6 +7387,8 @@ var import_yaml2 = __toESM(require_dist());
 
 // catalogue/files.ts
 var import_yaml = __toESM(require_dist());
+var joinedAction = "joined";
+var staffHidAction = "hidden";
 var toolsFolder = "tools";
 var guidesFolder = "guides";
 var reservedAddressesFile = "reserved-addresses.yml";
@@ -7400,8 +7402,49 @@ function linkOnlyFileName(identifier) {
 function toolFileBase(owner, repository, kind, path) {
   return [owner, repository, ...kind === "repository" ? [] : path.split("/")].join("/");
 }
+var joinsField = "joins";
+var toolFileComments = {
+  main_location: ` Who this tool is (ADR 0004). The file name only helps people find it. If a newly found tool is one that moved inside its repository, staff join it to its old record by adding the "${joinsField}:" line its pull request gives, before merging (ADR 0005).`,
+  state: " Its state, and its Tool page address, which staff set on approval and which never changes (ADR 0004).",
+  decisions: " Staff decisions, oldest first: what, who and when (ADR 0017).",
+  name: " What the Tool page shows.",
+  link: " Where the Tool page links, in place of Launch (ADR 0015).",
+  launch: " How the tool launches in ARDC BinderHub (ADR 0008).",
+  supporting_repositories: " Other repositories the tool uses (ADR 0008).",
+  user_guides: " User guides, by their file name in guides/, in the order the Tool page shows them (ADR 0016).",
+  sources: " Where each value came from (ADR 0008). No page shows this.",
+  rejected_values: " Values staff rejected. They are never sent for review again (ADR 0005).",
+  missing_nights: " Nights in a row something was not found (ADR 0006)."
+};
 
 // catalogue/check.ts
+function joinTargetOf(tool) {
+  const location = tool.main_location ?? {};
+  return {
+    repositoryId: "ldaca_tool_list_entry" in location ? void 0 : location.repository?.id,
+    state: tool.state,
+    lastAction: Array.isArray(tool.decisions) ? tool.decisions.at(-1)?.action : void 0,
+    missingNights: Number(tool.missing_nights?.main_location ?? 0),
+    name: tool.name,
+    address: tool.address
+  };
+}
+function joinRefusal(joins, repositoryId, target) {
+  const line = `The ${joinsField}: line names ${JSON.stringify(joins)}`;
+  if (Array.isArray(joins)) return `${line}, but a tool can join only one other tool. Keep one.`;
+  if (!target)
+    return `${line}, but no tool in the catalogue matches the join. Copy the line again from the pull request.`;
+  if (repositoryId === void 0 || target.repositoryId !== repositoryId) {
+    return `${line}, but a tool can only join one in its own repository.`;
+  }
+  if (target.lastAction === staffHidAction) return `${line}, but staff hid that tool, so it cannot be joined.`;
+  if (target.state !== "Published" && target.state !== "Hidden") {
+    return `${line}, which is ${target.state}, but only a Published or Hidden tool can be joined.`;
+  }
+  if (target.missingNights < 1)
+    return `${line}, but CDL can still find that tool: that tool is still found, so it has not moved.`;
+  return null;
+}
 var addressShape = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 function withoutHyphens(address) {
   return address.replaceAll("-", "");
@@ -7412,10 +7455,21 @@ function yamlFilesIn(folder) {
   return (0, import_node_fs.readdirSync)(folder, { recursive: true, encoding: "utf8" }).filter((path) => path.endsWith(".yml")).map((path) => path.split(import_node_path.sep).join("/")).sort();
 }
 function checkCatalogue(folder) {
+  return catalogueCheck(folder).problems;
+}
+function catalogueCheck(folder) {
   const problems = [];
+  const notes = [];
   const problem = (file, reason) => problems.push({ file, reason });
+  const joinedTwice = /* @__PURE__ */ new Set();
   const read = (file) => {
-    const document = (0, import_yaml2.parseDocument)((0, import_node_fs.readFileSync)((0, import_node_path.join)(folder, file), "utf8"));
+    const text = (0, import_node_fs.readFileSync)((0, import_node_path.join)(folder, file), "utf8");
+    let document = (0, import_yaml2.parseDocument)(text);
+    const twoJoins = document.errors.length > 0 && document.errors.every((one) => one.code === "DUPLICATE_KEY" && text.startsWith(`${joinsField}:`, one.pos[0]));
+    if (twoJoins) {
+      joinedTwice.add(file);
+      document = (0, import_yaml2.parseDocument)(text, { uniqueKeys: false });
+    }
     const [error] = document.errors;
     if (error) {
       const line = error.linePos?.[0].line;
@@ -7456,6 +7510,9 @@ function checkCatalogue(folder) {
   }
   const mainLocations = /* @__PURE__ */ new Map();
   const addresses = /* @__PURE__ */ new Map();
+  const clashes = [];
+  const toolFiles = /* @__PURE__ */ new Map();
+  const joiners = [];
   const repositories = /* @__PURE__ */ new Map();
   const compareRepository = (file, repository) => {
     if (!repository) return;
@@ -7486,6 +7543,11 @@ function checkCatalogue(folder) {
     }
     let identity;
     let expected;
+    const target = joinTargetOf(tool);
+    toolFiles.set(file, target);
+    if (joinsField in tool) {
+      joiners.push({ file, joins: tool[joinsField], repositoryId: target.repositoryId });
+    }
     if ("ldaca_tool_list_entry" in location) {
       const identifier = String(location.ldaca_tool_list_entry);
       identity = `list:${identifier}`;
@@ -7542,9 +7604,7 @@ function checkCatalogue(folder) {
     } else {
       const other = addresses.get(withoutHyphens(address));
       if (other) {
-        const reason = (own, otherFile, otherAddress) => `The page address "${own}" is already used by another tool, ${otherFile} ("${otherAddress}"), with hyphens ignored (ADR 0004). Choose another.`;
-        problem(file, reason(address, other.file, other.address));
-        problem(other.file, reason(other.address, file, address));
+        clashes.push({ file, address, other });
       } else {
         addresses.set(withoutHyphens(address), { file, address });
       }
@@ -7555,11 +7615,45 @@ function checkCatalogue(folder) {
       }
     }
   }
-  return problems;
+  const joined = /* @__PURE__ */ new Map();
+  for (const { file, joins, repositoryId } of joiners) {
+    const target = typeof joins === "string" ? toolFiles.get(joins) : void 0;
+    const refusal = joinedTwice.has(file) ? `The tool file has more than one ${joinsField}: line, but a tool can join only one other tool. Keep one.` : joinRefusal(joins, repositoryId, target);
+    if (refusal) {
+      problem(file, refusal);
+      continue;
+    }
+    joined.set(file, joins);
+    notes.push({
+      file,
+      note: `Merging joins this tool to "${target.name}" (${joins}), keeping the page address "${target.address}" and its decisions.`
+    });
+  }
+  for (const { file, address, other } of clashes) {
+    if (joined.get(file) === other.file || joined.get(other.file) === file) continue;
+    const reason = (own, otherFile, otherAddress) => `The page address "${own}" is already used by another tool, ${otherFile} ("${otherAddress}"), with hyphens ignored (ADR 0004). Choose another.`;
+    problem(file, reason(address, other.file, other.address));
+    problem(other.file, reason(other.address, file, address));
+  }
+  return { problems, notes };
 }
 
 // catalogue/record-decision.ts
 var australianDay = new Intl.DateTimeFormat("en-CA", { dateStyle: "short", timeZone: displayTimeZone });
+function joinedFile(catalogue2, joins) {
+  if (typeof joins !== "string") return void 0;
+  const inTools = joins.startsWith(`${toolsFolder}/`) && joins.endsWith(".yml") && import_node_path2.posix.normalize(joins) === joins && !joins.split("/").includes("..");
+  return inTools && (0, import_node_fs2.existsSync)((0, import_node_path2.join)(catalogue2, joins)) ? joins : void 0;
+}
+function continueRecord(document, old) {
+  const held = old.toJS();
+  document.set("address", held.address);
+  document.set("decisions", document.createNode(held.decisions ?? []));
+  document.set("rejected_values", document.createNode(held.rejected_values ?? []));
+  document.deleteIn(["missing_nights", "main_location"]);
+  const counted = document.get("missing_nights", true);
+  if ((0, import_yaml3.isMap)(counted)) counted.flow = counted.items.length === 0;
+}
 function recordDecision({
   catalogue: catalogue2,
   proposed: proposed2,
@@ -7571,6 +7665,7 @@ function recordDecision({
   const date = australianDay.format(decidedAt2);
   const writes = /* @__PURE__ */ new Map();
   const copies = [];
+  const deletes = [];
   for (const file of added.filter((path) => path.startsWith(`${toolsFolder}/`) && path.endsWith(".yml"))) {
     const from = decision2 === "approved" ? catalogue2 : proposed2;
     if (!(0, import_node_fs2.existsSync)((0, import_node_path2.join)(from, file))) continue;
@@ -7578,6 +7673,26 @@ function recordDecision({
     if (document.get("state") !== "Awaiting review") continue;
     const missing = Number(document.getIn(["missing_nights", "main_location"]) ?? 0);
     if (decision2 === "declined" && missing >= missingNightsLimit) continue;
+    const joining = document.has(joinsField);
+    const joins = document.get(joinsField);
+    document.delete(joinsField);
+    let action = decision2;
+    let oldPath;
+    if (joining && decision2 === "approved") {
+      const oldFile = joinedFile(catalogue2, joins);
+      const target = oldFile ? joinTargetOf((0, import_yaml3.parse)((0, import_node_fs2.readFileSync)((0, import_node_path2.join)(catalogue2, oldFile), "utf8"))) : void 0;
+      const refusal = joinRefusal(joins, joinTargetOf(document.toJS()).repositoryId, target);
+      if (refusal) {
+        throw new Error(
+          `The ${decision2} decision was not recorded, because the join in ${file} is no longer valid. ${refusal}`
+        );
+      }
+      const old = (0, import_yaml3.parseDocument)((0, import_node_fs2.readFileSync)((0, import_node_path2.join)(catalogue2, oldFile), "utf8"));
+      continueRecord(document, old);
+      deletes.push(oldFile);
+      action = joinedAction;
+      oldPath = String(old.getIn(["main_location", "path"]));
+    }
     document.set("state", decision2 === "approved" ? "Published" : "Declined");
     if (decision2 === "declined") {
       document.set("address", null);
@@ -7586,7 +7701,10 @@ function recordDecision({
         if (!(0, import_node_fs2.existsSync)((0, import_node_path2.join)(catalogue2, guide)) && (0, import_node_fs2.existsSync)((0, import_node_path2.join)(proposed2, guide))) copies.push(guide);
       }
     }
-    document.addIn(["decisions"], document.createNode({ action: decision2, reviewer: reviewer2, date }));
+    document.addIn(
+      ["decisions"],
+      document.createNode({ action, reviewer: reviewer2, date, ...oldPath !== void 0 ? { old_path: oldPath } : {} })
+    );
     const decisions = document.get("decisions", true);
     if ((0, import_yaml3.isSeq)(decisions)) decisions.flow = false;
     writes.set(file, document.toString({ lineWidth: 0 }));
@@ -7599,6 +7717,7 @@ function recordDecision({
     (0, import_node_fs2.mkdirSync)((0, import_node_path2.dirname)((0, import_node_path2.join)(catalogue2, guide)), { recursive: true });
     (0, import_node_fs2.copyFileSync)((0, import_node_path2.join)(proposed2, guide), (0, import_node_path2.join)(catalogue2, guide));
   }
+  for (const file of deletes) (0, import_node_fs2.rmSync)((0, import_node_path2.join)(catalogue2, file));
   const problems = checkCatalogue(catalogue2);
   if (problems.length > 0) {
     throw new Error(
@@ -7606,7 +7725,7 @@ function recordDecision({
 ` + problems.map(({ file, reason }) => `- ${file}: ${reason}`).join("\n")
     );
   }
-  return [...writes.keys(), ...copies];
+  return [...writes.keys(), ...copies, ...deletes];
 }
 
 // scripts/record-decision.ts
