@@ -17,7 +17,7 @@ decisions:
     reviewer: sample-reviewer
     date: 2026-12-07
 # What the Tool page shows.
-name: Installation
+name: Collectra
 description: Builds pipelines to extract data from collection images.
 authors: null
 licence: Apache License 2.0
@@ -47,7 +47,7 @@ sources:
   last_commit_at: GitHub settings
   archived: GitHub settings
   path: cdl.yml
-  name: README heading
+  name: cdl.yml
 # Values staff rejected. They are never sent for review again (ADR 0005).
 rejected_values: []
 # Nights in a row something was not found (ADR 0006).
