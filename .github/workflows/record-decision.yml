@@ -30,7 +30,8 @@ jobs:
     # Only pull requests from this repository's own branches, as the App and staff open them. In a public repository
     # (cdl-catalogue-test), anyone could otherwise close a pull request from their own copy and have its file saved.
     if: github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+        # The Nectar runners while the repository variable RUNNER is nectar, otherwise GitHub's machines (ADR 0021).
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     env:
       NUMBER: ${{ github.event.pull_request.number }}
       BASE: ${{ github.event.pull_request.base.ref }}
