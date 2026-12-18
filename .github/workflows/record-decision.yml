@@ -30,7 +30,7 @@ jobs:
     # Only pull requests from this repository's own branches, as the App and staff open them. In a public repository
     # (cdl-catalogue-test), anyone could otherwise close a pull request from their own copy and have its file saved.
     if: github.event.pull_request.head.repo.full_name == github.repository
-        # The Nectar runners while the repository variable RUNNER is nectar, otherwise GitHub's machines (ADR 0021).
+    # The Nectar runners while the repository variable RUNNER is nectar, otherwise GitHub's machines (ADR 0021).
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     env:
       NUMBER: ${{ github.event.pull_request.number }}
@@ -70,12 +70,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Record the $DECISION decision from #$NUMBER"
-          # When another decision reached the branch first, put this one on top of it, check again, and retry.
-          for attempt in 1 2 3 4 5; do
+          # When another decision reached the branch first, put this one on top of it, check again, and retry. The wait
+          # is random, from 5 to 24 seconds, so decisions made at the same moment spread out instead of colliding again
+          # (#149): 26 pull requests closed within 2 seconds must all get through.
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
             if git push origin "HEAD:$BASE"; then exit 0; fi
-            sleep $((attempt * 5))
+            sleep $((RANDOM % 20 + 5))
             git pull --rebase origin "$BASE"
             node check/catalogue-check.cjs .
           done
-          echo "::error title=Record decision::Could not save the decision after 5 tries. Run this workflow again."
+          echo "::error title=Record decision::Could not save the decision after 10 tries. Run this workflow again."
           exit 1
